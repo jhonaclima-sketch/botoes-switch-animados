@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Botões Switch Animados</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+<div class="wrap">
+
+  <!-- Switch principal, em destaque como no reel -->
+  <section class="hero" id="hero">
+    <h1>Botões Switch Animados</h1>
+    <p class="lead">Uma vitrine de interruptores liga/desliga feitos só com CSS e JavaScript. Toque, clique ou use o teclado — todos funcionam de verdade.</p>
+    <button type="button" class="switch-hero" id="sw-hero" role="switch" aria-checked="true"
+            aria-label="Switch principal" data-name="principal">
+      <span class="lbl lbl-on">LIGADO</span>
+      <span class="lbl lbl-off">DESLIGADO</span>
+      <span class="knob" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+          <path d="M12 3v8"/><path d="M6.3 6.5a8 8 0 1 0 11.4 0"/>
+        </svg>
+      </span>
+    </button>
+    <p class="hero-status"><span class="dot" aria-hidden="true"></span><span id="hero-status-text">Switch principal ligado</span></p>
+    <p class="hero-hint">É o modelo em destaque — os outros 10 estão logo abaixo.</p>
+  </section>
+
+  <!-- Contador + ligar/desligar todos -->
+  <section class="toolbar" aria-label="Controle geral">
+    <div class="counter">
+      <strong id="counter" aria-live="polite">0 de 11 ligados</strong>
+      <span class="msg" id="counter-msg">Toque em qualquer switch para testar.</span>
+      <div class="progress" aria-hidden="true"><i id="progress-bar"></i></div>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn btn-primary" id="btn-all-on">Ligar todos</button>
+      <button type="button" class="btn" id="btn-all-off">Desligar todos</button>
+    </div>
+  </section>
+
+  <!-- Grade de modelos -->
+  <main class="grid" id="grid">
+
+    <article class="card" style="--accent:#34c759;--accent-soft:rgba(52,199,89,.5);--glow:rgba(52,199,89,.22)">
+      <span class="num">MODELO 01</span>
+      <h2>Clássico</h2>
+      <p class="desc">O interruptor verde estilo iOS: simples, direto e reconhecível em qualquer tela.</p>
+      <div class="stage">
+        <button type="button" class="sw sw-classic" role="switch" aria-checked="true" aria-label="Switch clássico">
+          <span class="knob" aria-hidden="true"></span>
+        </button>
+      </div>
+      <div class="status-row"><span class="pill">Ligado</span><span class="status-note">verde ao ligar</span></div>
+    </article>
+
+    <article class="card" style="--accent:#6366f1;--accent-soft:rgba(99,102,241,.5);--glow:rgba(99,102,241,.24)">
+      <span class="num">MODELO 02</span>
+      <h2>Sol &amp; Lua</h2>
+      <p class="desc">Alterna o tema claro e escuro da página inteira. Experimente e veja tudo mudar.</p>
+      <div class="stage">
+        <button type="button" class="sw sw-sunmoon" id="sw-theme" role="switch" aria-checked="false" aria-label="Switch sol e lua, alterna o tema da página">
+          <span class="stars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span class="knob" aria-hidden="true">
+            <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none"/>
+              <path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5 5l1.7 1.7M17.3 17.3L19 19M19 5l-1.7 1.7M6.7 17.3L5 19"/>
+            </svg>
+            <svg class="ic-moon" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M20.6 14.2A8.8 8.8 0 1 1 9.8 3.4a7.2 7.2 0 1 0 10.8 10.8Z"/>
+            </svg>
+          </span>
+        </button>
+      </div>
+      <div class="status-row"><span class="pill">Desligado</span><span class="status-note" id="theme-note">tema claro</span></div>
+    </article>
+
+    <article class="card" style="--accent:#22c55e;--accent-soft:rgba(34,197,94,.5);--glow:rgba(34,197,94,.2)">
+      <span class="num">MODELO 03</span>
+      <h2>ON / OFF</h2>
+      <p class="desc">O texto mora dentro do trilho e a bolinha quadrada desliza por cima dele.</p>
+      <div class="stage">
+        <button type="button" class="sw sw-onoff" role="switch" aria-checked="false" aria-label="Switch ON OFF">
+          <span class="t t-on" aria-hidden="true">ON</span>
+          <span class="t t-off" aria-hidden="true">OFF</span>
+          <span class="knob" aria-hidden="true"></span>
+        </button>
+      </div>
+      <div class="status-row"><span class="pill">Desligado</span><span class="status-note">texto no trilho</span></div>
+    </article>
+
+    <article class="card" style="--accent:#a855f7;--accent-soft:rgba(168,85,247,.5);--glow:rgba(217,70,239,.22)">
+      <span class="num">MODELO 04</span>
+      <h2>Elástico</h2>
+      <p class="desc">A bolinha estica ao apertar e volta com um balanço de mola, como gelatina.</p>
+      <div class="stage">
+        <button type="button" class="sw sw-elastic" role="switch" aria-checked="true" aria-label="Switch elástico">
+          <span class="knob" aria-hidden="true"></span>
+        </button>
+      </div>
+      <div class="status-row"><span class="pill">Ligado</span><span class="status-note">segure para esticar</span></div>
+    </article>
+
+    <article class="card" style="--accent:#0891b2;--accent-soft:rgba(34,211,238,.55);--glow:rgba(34,211,238,.26)">
+      <span class="num">MODELO 05</span>
+      <h2>Neon</h2>
+      <p class="desc">Trilho escuro com brilho ciano e magenta, como um letreiro aceso à noite.</p>
+      <div class="stage">
+        <button type="button" class="sw sw-neon" role="switch" aria-checked="true" aria-label="Switch neon">
+          <span class="knob" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+              <path d="M12 3v8"/><path d="M6.3 6.5a8 8 0 1 0 11.4 0"/>
+            </svg>
+          </span>
+        </button>
+      </div>
+      <div class="status-row"><span class="pill">Ligado</span><span class="status-note">brilho ao ligar</span></div>
+    </article>
+
+    <article class="card" style="--accent:#818cf8;--accent-soft:rgba(129,140,248,.55);--glow:rgba(129,140,248,.24)">
+      <span class="num">MODELO 06</span>
+      <h2>Vidro</h2>
+      <p class="desc">Efeito vidro fosco (glassmorphism) sobre um fundo colorido desfocado.</p>
+      <div class="stage stage-glass">
+        <button type="button" class="sw sw-glass" role="switch" aria-checked="false" aria-label="Switch de vidro">
+          <span class="knob" aria-hidden="true"></span>
+        </button>
+      </div>
+      <div class="status-row"><span class="pill">Desligado</span><span class="status-note">vidro fosco</span></div>
+    </article>
+
+    <article class="card" style="--accent:#16a34a;--accent-soft:rgba(22,163,74,.5);--glow:rgba(22,163,74,.2)">
+      <span class="num">MODELO 07</span>
+      <h2>Ícones ✓ / ✕</h2>
+      <p class="desc">O ícone dentro da bolinha gira e troca: X vermelho vira certo verde.</p>
+      <div class="stage">
+        <button type="button" class="sw sw-icons" role="switch" aria-checked="true" aria-label="Switch com ícones de certo e X">
+          <span class="knob" aria-hidden="true">
+            <svg class="ic-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+              <path d="M6 6l12 12M18 6L6 18"/>
+            </svg>
+            <svg class="ic-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4.5 12.5l5 5L19.5 6.5"/>
+            </svg>
+          </span>
+        </button>
+      </div>
+      <div class="status-row"><span class="pill">Ligado</span><span class="status-note">ícone gira ao trocar</span></div>
+    </article>
+
+    <article class="card" style="--accent:#f43f5e;--accent-soft:rgba(244,63,94,.5);--glow:rgba(244,63,94,.22)">
+      <span class="num">MODELO 08</span>
+      <h2>Pôr do sol</h2>
+      <p class="desc">Gradiente de laranja, rosa e roxo que acende como o céu no fim do dia.</p>
+      <div class="stage">
+        <button type="button" class="sw sw-sunset" role="switch" aria-checked="false" aria-label="Switch pôr do sol">
+          <span class="knob" aria-hidden="true"></span>
+        </button>
+      </div>
+      <div class="status-row"><span class="pill">Desligado</span><span class="status-note">gradiente quente</span></div>
+    </article>
+
+    <article class="card" style="--accent:#2563eb;--accent-soft:rgba(37,99,235,.5);--glow:rgba(56,189,248,.24)">
+      <span class="num">MODELO 09</span>
+      <h2>3D</h2>
+      <p class="desc">Sombras profundas e bolinha com volume, como um botão físico de verdade.</p>
+      <div class="stage">
+        <button type="button" class="sw sw-3d" role="switch" aria-checked="true" aria-label="Switch 3D">
+          <span class="knob" aria-hidden="true"></span>
+        </button>
+      </div>
+      <div class="status-row"><span class="pill">Ligado</span><span class="status-note">sombra profunda</span></div>
+    </article>
+
+    <article class="card" style="--accent:#64748b;--accent-soft:rgba(100,116,139,.55);--glow:rgba(100,116,139,.2)">
+      <span class="num">MODELO 10</span>
+      <h2>Minimalista</h2>
+      <p class="desc">Só o contorno: linha fina e bolinha vazada que se preenche ao ligar.</p>
+      <div class="stage">
+        <button type="button" class="sw sw-min" role="switch" aria-checked="false" aria-label="Switch minimalista">
+          <span class="knob" aria-hidden="true"></span>
+        </button>
+      </div>
+      <div class="status-row"><span class="pill">Desligado</span><span class="status-note">só o contorno</span></div>
+    </article>
+
+  </main>
+
+  <footer>
+    Dica: use <kbd>Tab</kbd> para navegar entre os switches e <kbd>Espaço</kbd> ou <kbd>Enter</kbd> para ligar e desligar.<br>
+    O modelo Sol &amp; Lua muda o tema da página inteira.
+  </footer>
+
+</div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
